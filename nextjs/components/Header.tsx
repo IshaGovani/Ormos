@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { CircleUser, Menu, CircleDot, Search } from "lucide-react"
+import { CircleUser, Menu, CircleDot, Search, CircleArrowOutUpRightIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -27,17 +27,16 @@ export default function Header() {
   };
 
   const isSupabaseConnected = canInitSupabaseClient();
-  console.log(isSupabaseConnected);
 
   return (
     <>
       <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
-          <Link
-            href="#"
-            className="flex items-center gap-2 text-lg font-semibold md:text-base"
+        <Link
+            href="/"
+            className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
           >
-            <CircleDot className="h-6 w-6" />
+            <CircleArrowOutUpRightIcon className="h-4 w-4 transition-all group-hover:scale-110" />
             <span className="sr-only">ORMOS</span>
           </Link>
           <Link

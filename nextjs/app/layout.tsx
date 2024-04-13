@@ -25,7 +25,7 @@ export default function RootLayout({
       <body>
         <TooltipProvider>
           <Header />
-          <main className="min-h-screen flex flex-col items-center">
+          <main className="min-h-screen flex flex-col p-9">
             {children}
           </main>
           <Footer />
