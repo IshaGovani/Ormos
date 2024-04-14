@@ -3,6 +3,7 @@ import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import QueryProvider from "@/utils/queryProvider"
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -23,13 +24,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={GeistSans.className}>
       <body>
-        <TooltipProvider>
-          <Header />
-          <main className="min-h-screen flex flex-col p-9">
-            {children}
-          </main>
-          <Footer />
-        </TooltipProvider>
+        <QueryProvider>
+          <TooltipProvider>
+            <Header />
+            <main className="min-h-screen flex flex-col p-9">{children}</main>
+            <Footer />
+          </TooltipProvider>
+        </QueryProvider>
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { ProtectedPaths } from "./protectedPaths";
 
 export const updateSession = async (request: NextRequest) => {
   // This `try/catch` block is only here for the interactive tutorial.
@@ -62,9 +63,28 @@ export const updateSession = async (request: NextRequest) => {
 
     // This will refresh session if expired - required for Server Components
     // https://supabase.com/docs/guides/auth/server-side/nextjs
-    await supabase.auth.getUser();
+    const { data } = await supabase.auth.getUser();
 
-    return response;
+    const url = new URL(request.url);
+
+    if (data.user?.id) {
+
+      if (url.pathname === '/auth/login') {
+        return NextResponse.redirect(new URL('/profile', request.url))
+      }
+
+      return response;
+
+    } else {
+      if (ProtectedPaths.includes(url.pathname)) {
+        return NextResponse.redirect(new URL('/auth/login?next=' + url.pathname, request.url))
+      }
+      return response;
+    }
+
+
+
+
   } catch (e) {
     // If you are here, a Supabase client could not be created!
     // This is likely because you have not set up environment variables.

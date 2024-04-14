@@ -1,5 +1,5 @@
 import Logo from "../components/Logo";
-import AuthButton from "../components/AuthButton";
+
 import { createClient } from "@/utils/supabase/server";
 // import ConnectSupabaseSteps from "@/components/tutorial/ConnectSupabaseSteps";
 // import SignUpUserSteps from "@/components/tutorial/SignUpUserSteps";
@@ -26,7 +26,6 @@ export default async function Index() {
         <div className="w-full flex justify-between items-center p-3 text-sm">
           <Logo />
           <Link href="/dashboard" >Dashboard</Link>
-          {isSupabaseConnected && <AuthButton />}
         </div>
       </nav>
 

@@ -20,7 +20,7 @@ import { ButtonLoginGoogle } from "@/components/special/ButtonLoginGoogle";
 export default function LoginForm({
   searchParams,
 }: {
-  searchParams: { name: string; message: string };
+  searchParams: { next:string, name: string; message: string };
 }) {
   const signIn = async (formData: FormData) => {
     "use server";
@@ -80,7 +80,7 @@ export default function LoginForm({
               </div>
 
               <ButtonSubmit formAction={signIn}>Sign in</ButtonSubmit>
-              <ButtonLoginGoogle>Login with Google</ButtonLoginGoogle>
+              <ButtonLoginGoogle next={searchParams.next}>Login with Google</ButtonLoginGoogle>
 
               <div className="mt-4 text-center text-sm">
                 Don&apos;t have an account?{" "}

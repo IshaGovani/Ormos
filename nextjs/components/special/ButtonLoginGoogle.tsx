@@ -6,20 +6,18 @@ import { type ComponentProps } from "react";
 
 type Props = ComponentProps<"button"> & {
   ref?: React.ForwardedRef<HTMLButtonElement>;
+  next: string;
 };
 
 export function ButtonLoginGoogle({ children, ...props }: Props) {
-  
   const handleLoginWithGoogle = async () => {
     const supabase = createClient();
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: location.origin + "/auth/callback", // function to get your URL
+        redirectTo: location.origin + "/auth/callback?next=" + props.next, // function to get your URL
       },
     });
-
-    console.log("daaaa", data, error)
 
   };
 
