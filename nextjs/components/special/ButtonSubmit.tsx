@@ -16,7 +16,7 @@ export function ButtonSubmit({ children, ...props }: Props) {
   const isPending = pending && action === props.formAction;
 
   return (
-    <Button {...props} type="submit" className="w-full">
+    <Button {...props} type="submit" className={props.className}>
       {isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : children}
     </Button>
   );

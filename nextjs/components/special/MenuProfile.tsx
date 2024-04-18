@@ -22,7 +22,6 @@ import { ProtectedPaths } from "@/utils/supabase/protectedPaths";
 
 
 
-
 export default function Profile() {
   const router = useRouter();
   const pathName = usePathname();
@@ -62,7 +61,7 @@ export default function Profile() {
             <Button variant="secondary" size="icon" className="rounded-full">
               <Avatar className="h-8 w-8">
                 <AvatarImage src={data.profile_image_url} />
-                <AvatarFallback>{data.email[0]}</AvatarFallback>
+                <AvatarFallback>{data.email[0].toUpperCase()}</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
@@ -71,7 +70,7 @@ export default function Profile() {
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <Link href="/profile" className="w-full">
+                <Link href="/settings/profile" className="w-full">
                   Profile
                 </Link>
                 <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>

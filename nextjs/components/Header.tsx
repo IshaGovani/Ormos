@@ -8,21 +8,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { createClient } from "@/utils/supabase/server";
-import Profile from "./special/Profile";
+import MenuProfile from "./special/MenuProfile";
+import Logo from "./Logo";
 
 export default function Header() {
   return (
     <>
-      <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
+      <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background px-4">
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
-          <Link
-            href="/"
-            className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
-          >
-            <CircleArrowOutUpRightIcon className="h-4 w-4 transition-all group-hover:scale-110" />
-            <span className="sr-only">ORMOS</span>
-          </Link>
+          <Logo className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base" />
           <Link
             href="/dashboard"
             className="text-muted-foreground transition-colors hover:text-foreground"
@@ -115,7 +109,7 @@ export default function Header() {
               />
             </div>
           </form>
-          <Profile />
+          <MenuProfile />
         </div>
       </header>
     </>

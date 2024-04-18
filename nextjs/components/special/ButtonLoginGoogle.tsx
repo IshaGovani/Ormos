@@ -6,7 +6,7 @@ import { type ComponentProps } from "react";
 
 type Props = ComponentProps<"button"> & {
   ref?: React.ForwardedRef<HTMLButtonElement>;
-  next: string;
+  next?: string;
 };
 
 export function ButtonLoginGoogle({ children, ...props }: Props) {
@@ -18,6 +18,8 @@ export function ButtonLoginGoogle({ children, ...props }: Props) {
         redirectTo: location.origin + "/auth/callback?next=" + props.next, // function to get your URL
       },
     });
+
+    console.log(data, error)
 
   };
 

@@ -1,1 +1,1 @@
-export const ProtectedPaths = ["/profile"];
+export const ProtectedPaths = ["/profile", "/dashboard"];

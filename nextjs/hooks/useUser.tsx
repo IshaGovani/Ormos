@@ -17,16 +17,16 @@ export default function useUser() {
     queryFn: async () => {
       const supabase = createClient();
       const {
-        data: { session },
-      } = await supabase.auth.getSession();
+        data: { user },
+      } = await supabase.auth.getUser();
 
-      if (session?.user) {
-        const { data: user } = await supabase
+      if (user?.id) {
+        const { data } = await supabase
           .from("ormos_profile")
           .select("*")
-          .eq("id", session.user.id)
+          .eq("id", user.id)
           .single();
-        return user;
+        return data;
       }
       return initUser;
     },

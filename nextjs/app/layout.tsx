@@ -1,6 +1,7 @@
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/toaster"
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QueryProvider from "@/utils/queryProvider"
@@ -27,8 +28,9 @@ export default function RootLayout({
         <QueryProvider>
           <TooltipProvider>
             <Header />
-            <main className="min-h-screen flex flex-col p-9">{children}</main>
+            <main className="min-h-screen flex flex-col p-16">{children}</main>
             <Footer />
+            <Toaster/>
           </TooltipProvider>
         </QueryProvider>
       </body>
